@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "cells": [
+    {
+      "kind": "markdown",
+      "source": "# NanoLab Reactive CAS Notebook\nRun cells with `Shift+Enter`. Definitions flow top-to-bottom."
+    },
+    {
+      "kind": "code",
+      "source": "k = 2.25"
+    },
+    {
+      "kind": "code",
+      "source": "f(x) = 2x"
+    },
+    {
+      "kind": "code",
+      "source": "f(k)"
+    }
+  ]
+}
