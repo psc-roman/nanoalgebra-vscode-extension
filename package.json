@@ -1,0 +1,119 @@
+{
+  "name": "nanolab-vscode",
+  "displayName": "NanoLab \u2014 Reactive CAS & Symbolic Math",
+  "description": "Sub-millisecond symbolic algebra, reactive .nanolab notebooks, and inline CAS evaluation powered by nanoalgebra.",
+  "version": "0.1.0",
+  "publisher": "picocalc",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Notebooks",
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/node/extension.js",
+  "browser": "./dist/web/extension.js",
+  "contributes": {
+    "notebooks": [
+      {
+        "type": "nanolab-notebook",
+        "displayName": "NanoLab Notebook",
+        "selector": [
+          {
+            "filenamePattern": "*.nanolab"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "nanolab.evaluateSelection",
+        "title": "NanoLab: Simplify / Evaluate Selection"
+      },
+      {
+        "command": "nanolab.replaceWithSimplified",
+        "title": "NanoLab: Replace Selection with Simplified Result"
+      },
+      {
+        "command": "nanolab.differentiateSelection",
+        "title": "NanoLab: Differentiate Selection (d/dx)"
+      },
+      {
+        "command": "nanolab.toggleDomain",
+        "title": "NanoLab: Toggle Domain (Real / Complex)"
+      },
+      {
+        "command": "nanolab.newNotebook",
+        "title": "NanoLab: New Reactive CAS Notebook"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "nanolab.evaluateSelection",
+        "key": "ctrl+alt+e",
+        "mac": "cmd+alt+e",
+        "when": "editorHasSelection"
+      },
+      {
+        "command": "nanolab.replaceWithSimplified",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorHasSelection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "nanolab.evaluateSelection",
+          "when": "editorHasSelection",
+          "group": "nanolab@1"
+        },
+        {
+          "command": "nanolab.replaceWithSimplified",
+          "when": "editorHasSelection",
+          "group": "nanolab@2"
+        },
+        {
+          "command": "nanolab.differentiateSelection",
+          "when": "editorHasSelection",
+          "group": "nanolab@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "NanoLab",
+      "properties": {
+        "nanolab.domain": {
+          "type": "string",
+          "enum": [
+            "real",
+            "complex"
+          ],
+          "default": "real",
+          "description": "Default mathematical domain for symbolic simplification (Real or Complex)."
+        },
+        "nanolab.enableInlineHints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show live inline CAS inlay hints for comments ending in `=>` (e.g., `// diff(x^x, x) =>`)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "bun run build:web && bun run build:node",
+    "build:web": "bun build src/extension.ts --outfile=dist/web/extension.js --format=cjs --target=browser --external:vscode",
+    "build:node": "bun build src/extension.ts --outfile=dist/node/extension.js --format=cjs --target=node --external:vscode"
+  },
+  "dependencies": {
+    "nanoalgebra": "github:picocalc/nanoalgebra"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
