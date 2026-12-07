@@ -1,4 +1,4 @@
-import * as nano from "nanoalgebra";
+import * as nano from "../vendor/nanoalgebra/src/index.ts";
 
 export type DomainMode = "real" | "complex";
 

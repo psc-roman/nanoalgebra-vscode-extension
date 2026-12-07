@@ -20,6 +20,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install
+      - name: Clone nanoalgebra source
+        run: git clone --depth 1 https://github.com/picocalc/nanoalgebra.git vendor/nanoalgebra
       - run: bun run build:web
       - name: Stage Web Extension Artifact
         run: |
