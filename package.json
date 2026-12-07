@@ -106,8 +106,8 @@
   },
   "scripts": {
     "build": "bun run build:web && bun run build:node",
-    "build:web": "bun build src/extension.ts --outfile=dist/web/extension.js --format=cjs --target=browser --external:vscode",
-    "build:node": "bun build src/extension.ts --outfile=dist/node/extension.js --format=cjs --target=node --external:vscode"
+    "build:web": "bun build src/extension.ts --outfile=dist/web/extension.js --format=cjs --target=browser --external vscode",
+    "build:node": "bun build src/extension.ts --outfile=dist/node/extension.js --format=cjs --target=node --external vscode"
   },
   "dependencies": {
     "nanoalgebra": "github:picocalc/nanoalgebra"
